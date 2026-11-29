@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sekotsu (Frontend) — Platform Aspirasi Siswa
 
-## Getting Started
+> **Antarmuka web (Frontend) untuk platform manajemen aspirasi siswa**, dibangun dengan **Next.js 16 (App Router)**, **TypeScript**, dan **Tailwind CSS** dengan integrasi autentikasi **NextAuth.js** serta **TanStack Query**.
 
-First, run the development server:
+🔗 **Backend Repository:** [github.com/zeryj/backend](https://github.com/zeryj/backend)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 🎥 Video Demo
+
+**[Video Demo Aplikasi Sekotsu](https://drive.google.com/file/d/1YbNS2gVRZZjvtl6elzj7P-kpZtUQ4y5J/view?usp=drive_link)**
+> 
+
+**Sorotan dalam video:**
+- Alur login berbasis role (`Student` & `Admin`)
+- Pembuatan aspirasi baru, penyimpanan *draft*, pengunggahan foto, hingga fitur *trash/restore*
+- Dashboard statistik admin, pembaruan status aspirasi, dan pemberian *feedback*
+- Tampilan antarmuka responsif di desktop maupun perangkat *mobile*
+
+---
+
+## 🎯 Overview
+
+Repository ini merupakan sisi antarmuka pengguna (*client-side* & SSR) dari aplikasi **Sekotsu** yang berkomunikasi dengan REST API Laravel:
+- **Portal Siswa:** Formulir pengajuan aspirasi dengan pratinjau unggah foto, penyimpanan *draft*, pemulihan data terhapus (*trash/restore*), filter multi-kriteria, dan tampilan detail tanggapan admin.
+- **Dashboard Admin:** Visualisasi ringkasan status aspirasi, tabel manajemen data dengan paginasi, pembaruan status tindak lanjut, serta manajemen kategori dan pengguna.
+
+---
+
+## ✨ Frontend Features
+
+- **Role-Based Routing & Session:** Proteksi halaman berbasis peran (`student` dan `admin`) menggunakan **NextAuth.js (JWT Strategy)**.
+- **Server State & Caching:** Pengambilan dan sinkronisasi data API yang efisien menggunakan **TanStack Query**.
+- **Interactive UI Components:** Komponen modular seperti *popup modal*, filter dinamis, indikator status warna (*Draft*, *Pending*, *InProgress*, *Completed*, *Rejected*), dan notifikasi *toast* (**Sonner**).
+- **Responsive Design:** Tata letak adaptif untuk layar desktop, tablet, maupun *smartphone* menggunakan **Tailwind CSS 4**.
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technology | Version |
+|----------|------------|---------|
+| **Framework** | Next.js (App Router) | 16.x |
+| **UI Library** | React | 19.x |
+| **Language** | TypeScript | 5.x |
+| **Styling** | Tailwind CSS | 4.x |
+| **Data Fetching** | TanStack Query & Axios | 5.x |
+| **Authentication** | NextAuth.js | 4.x |
+| **Icons & Feedback** | React Icons, Sonner | 5.x / 2.x |
+
+---
+
+## 📂 Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/auth/[...nextauth]/    # Konfigurasi autentikasi NextAuth
+│   ├── siswa/
+│   │   ├── aspirasi/[id]/         # Detail aspirasi & feedback
+│   │   ├── draft/[id]/            # Pengelolaan draft siswa
+│   │   └── trash/[id]/            # Pemulihan / hapus permanen aspirasi
+│   ├── admin/
+│   │   ├── Dashboard/             # Statistik, tabel data & filter aspirasi
+│   │   ├── users/                 # Manajemen pengguna
+│   │   └── category/              # Manajemen kategori aspirasi
+│   └── Login/                     # Halaman autentikasi
+├── components/                    # Reusable UI (CarddataAdmin, FilterPopup, FormPopup, dll.)
+├── hooks/                         # Custom hooks (useAspirasiDetail, useAspirasiFilter, dll.)
+├── service/                       # Konfigurasi Axios & pemanggilan endpoint API
+└── types/                         # Definisi tipe data TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
+- **Node.js** ≥ 20 & npm
+- **Backend API** sudah berjalan di lokal (lihat panduan di [zeryj/backend](https://github.com/zeryj/backend))
 
-## Learn More
+### Instalasi & Menjalankan di Lokal
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/zeryj/NAMA-REPO-FRONTEND.git
+   cd NAMA-REPO-FRONTEND
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Konfigurasi Environment Variables:**
+   Salin file `.env.example` menjadi `.env.local` dan isi variabel berikut:
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:8000/api
+   NEXTAUTH_URL=http://localhost:3000
+   NEXTAUTH_SECRET=your-secret-key
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Jalankan server development:**
+   ```bash
+   npm run dev
+   ```
+   Buka `http://localhost:3000` di browser.
